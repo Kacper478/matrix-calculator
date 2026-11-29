@@ -3,70 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="output.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <title>Matrix Calculator</title>
 </head>
 <body>
-  <h1>🧮 Matrix Calculator</h1>
-  <h2>Enter the values, select an operation - the result will appear below.</h2>
-  <div>
-    <p>Matrix A</p>
-    <form id="firstMatrixForm">
-      <div>
-        <p>Rows: </p>
-        <input type="text" value="3">
-        <p>Columns: </p>
-        <input type="text" value="3">
-      </div>
+  <h1 class="text-4xl font-bold text-center my-4">🧮 Matrix Calculator</h1>
+  <h2 class="text-xl text-center mb-6">Enter the values, select an operation - the result will appear below.</h2>
+
+  <div class="flex justify-center items-start gap-6"> 
+
+    <form class="matrixForm" id="firstMatrixForm">
+
+    <div class="inputContainer">
+      <p>Matrix A</p>
+      <p>Rows: </p>
+      <input type="number" value="3">
+      <p>Columns: </p>
+      <input type="number" value="3">
     </div>
-    <div>
-      <div>
-          <input type="number" value="1">
-          <input type="number" value="2">
-          <input type="number" value="3">
+
+    <div class="matrix">
+      <div class="row">
+          <input class="matrixElement" type="number" value="1">
+          <input class="matrixElement" type="number" value="2">
+          <input class="matrixElement" type="number" value="3">
       </div>
     
-      <div>
-          <input type="number" value="4">
-          <input type="number" value="5">
-          <input type="number" value="6">
+      <div class="row">
+          <input class="matrixElement" type="number" value="4">
+          <input class="matrixElement" type="number" value="5">
+          <input class="matrixElement" type="number" value="6">
       </div>
     
-      <div>
-          <input type="number" value="7">
-          <input type="number" value="8">
-          <input type="number" value="9">
+      <div class="row">
+          <input class="matrixElement" type="number" value="7">
+          <input class="matrixElement" type="number" value="8">
+          <input class="matrixElement" type="number" value="9">
       </div>
-    </div>
-  </form>
-  <form id="secondMatrixForm">
-    <p>Matrix B</p>
-      <div>
-        <p>Rows: </p>
-        <input type="text" value="3">
-        <p>Columns: </p>
-        <input type="text" value="3">
-      </div>
-    </div>
-    <div>
-      <div>
-          <input type="number" value="1">
-          <input type="number" value="2">
-          <input type="number" value="3">
-      </div>
-    
-      <div>
-          <input type="number" value="4">
-          <input type="number" value="5">
-          <input type="number" value="6">
-      </div>
-    
-      <div>
-          <input type="number" value="7">
-          <input type="number" value="8">
-          <input type="number" value="9">
-      </div>
+
     </div>
   </form>
+
+  <form class="matrixForm" id="secondMatrixForm">
+
+    <div class="inputContainer">
+      <p>Matrix B</p>
+      <p>Rows: </p>
+      <input type="number" value="3">
+      <p>Columns: </p>
+      <input type="number" value="3">
+    </div>
+
+    <div class="matrix">
+      <div class="row">
+          <input class="matrixElement" type="number" value="1">
+          <input class="matrixElement" type="number" value="2">
+          <input class="matrixElement" type="number" value="3">
+      </div>
+    
+      <div class="row">
+          <input class="matrixElement" type="number" value="4">
+          <input class="matrixElement" type="number" value="5">
+          <input class="matrixElement" type="number" value="6">
+      </div>
+    
+      <div class="row">
+          <input class="matrixElement" type="number" value="7">
+          <input class="matrixElement" type="number" value="8">
+          <input class="matrixElement" type="number" value="9">
+      </div>
+
+    </div>
+  </form>
+
   </div>
 </body>
 </html>

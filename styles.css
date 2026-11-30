@@ -84,3 +84,13 @@ input, button {
   align-items: center;
   gap: 8px;
 }
+
+.operationButton {
+  border-radius: 5px;
+  background-color: #3b82f5;
+  padding: 6px 12px;
+}
+.operationButton:hover {
+  cursor: pointer;
+  background-color: #5592f4;
+}

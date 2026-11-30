@@ -11,10 +11,14 @@
   <title>Matrix Calculator</title>
 </head>
 <body>
-  <h1 class="text-4xl font-bold text-center my-4">🧮 Matrix Calculator</h1>
-  <h2 class="text-xl text-center mb-6">Enter the values, select an operation - the result will appear below.</h2>
+<main class="flex flex-col items-center gap-6 p-6">
+  <h1 class="text-4xl font-bold text-center">🧮 Matrix Calculator</h1>
+  <h2 class="text-xl text-center">Enter the values, select an operation - the result will appear below.</h2>
 
-  <div class="flex justify-center items-start gap-6"> 
+  <div class="flex flex-col gap-6 w-fit">
+
+    <!-- Matrices div -->
+    <div class="flex justify-center items-start gap-6"> 
 
     <form class="matrixForm" id="firstMatrixForm">
 
@@ -46,9 +50,9 @@
       </div>
 
     </div>
-  </form>
+    </form>
 
-  <form class="matrixForm" id="secondMatrixForm">
+    <form class="matrixForm" id="secondMatrixForm">
 
     <div class="inputContainer">
       <p>Matrix B</p>
@@ -78,8 +82,42 @@
       </div>
 
     </div>
-  </form>
+    </form>
 
+    </div>
+
+    <!-- Operations div -->
+    <div class="border rounded-[10px] p-4 flex flex-col gap-4">
+      <p class="text-xl font-bold">Operations on two matrices</p>
+      <form class="flex flex-wrap gap-2">
+        <input class="operationButton" type="button" value="A + B">
+        <input class="operationButton" type="button" value="A - B">
+        <input class="operationButton" type="button" value="A × B">
+        <input class="operationButton" type="button" value="B × A">
+      </form>
+
+      <p class="text-xl font-bold">Operations on a single matrix</p>
+      <form class="flex flex-col gap-3">
+
+        <div class="flex flex-wrap items-center gap-2">
+          Matrix:
+          <select class="p-2 w-16 border rounded-2xl" name="matrixSelection" id="matrixSelection">
+            <option>A</option>
+            <option>B</option>
+          </select>
+          <input class="operationButton" type="button" value="Transposition" id="">
+          <input class="operationButton" type="button" value="Determinant" id="">
+          <input class="operationButton" type="button" value="Inverse" id="">
+        </div>
+
+        <div>
+          Scalar k: 
+          <input class="p-2 w-16 border rounded-2xl" type="number" value="2">
+          <input class="operationButton" type="button" value="k · matrix">
+        </div>
+      </form>
+    </div>
   </div>
+</main>
 </body>
 </html>

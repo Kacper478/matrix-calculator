@@ -8,7 +8,10 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-gray-500: oklch(55.1% 0.027 264.364);
     --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
     --text-4xl: 2.25rem;
@@ -171,11 +174,29 @@
   .flex {
     display: flex;
   }
+  .table {
+    display: table;
+  }
+  .w-0 {
+    width: 0px;
+  }
   .w-16 {
     width: calc(var(--spacing) * 16);
   }
+  .w-\[698px\] {
+    width: 698px;
+  }
   .w-fit {
     width: fit-content;
+  }
+  .min-w-full {
+    min-width: 100%;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .resize {
+    resize: both;
   }
   .flex-col {
     flex-direction: column;
@@ -200,6 +221,9 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
@@ -234,9 +258,23 @@
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
+  }
+  .text-gray-500 {
+    color: var(--color-gray-500);
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
 }
 body {
@@ -279,6 +317,7 @@ input, button {
   flex-direction: column;
   gap: 10px;
   padding: 8px 16px;
+  width: fit-content;
 }
 .matrix::before, .matrix::after {
   content: "";
@@ -298,8 +337,10 @@ input, button {
 }
 .matrixElement {
   padding: 5px;
-  width: 10ch;
+  width: 4ch;
   text-align: center;
+  background-color: #ebebeb;
+  border-radius: 5px;
 }
 .matrixElement::-webkit-outer-spin-button, .matrixElement::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -329,11 +370,17 @@ input, button {
   syntax: "*";
   inherits: false;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
       --tw-font-weight: initial;
+      --tw-outline-style: solid;
     }
   }
 }

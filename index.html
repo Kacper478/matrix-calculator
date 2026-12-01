@@ -124,6 +124,27 @@
         The result will appear here.
       </div>
     </div>
+
+    <!-- Cramer's rule -->
+    <div class="border rounded-[10px] p-4 flex flex-col gap-4">
+      <p class="text-xl font-bold">Cramer's system of equations</p>
+      <p class="text-xs text-gray-500 w-0 min-w-full">Matrix A consists of the coefficients of the unknowns, and Matrix B consists of the constant terms (A·x = b). The system must have the same number of equations as unknowns.</p>
+      <div class="flex items-center gap-5">
+        b = 
+        <div class="matrix">
+          <div class="row">
+            <input class="matrixElement" type="number" value="1">
+          </div>
+          <div class="row">
+            <input class="matrixElement" type="number" value="1">
+          </div>
+          <div class="row">
+            <input class="matrixElement" type="number" value="1">
+          </div>
+        </div>
+        <input class="operationButton" type="button" value="Solve the system">
+      </div>
+    </div>
   </div>
 </main>
 </body>

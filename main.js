@@ -1,6 +1,12 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
 
-const matrixElement = document.getElementsByClassName('matrixElement');
+// Buttons
+const additionButton = document.getElementById("additionButton");
+const substractionButton = document.getElementById("substractionButton");
+const multiplicationButtonAB = document.getElementById("multiplicationButtonAB");
+const multiplicationButtonBA = document.getElementById("multiplicationButtonBA");
+
+const matrixElement = document.getElementsByClassName("matrixElement");
 
 // Getting matrix element's value out of document
 function readMatrix(formId) {
@@ -72,6 +78,33 @@ function generateMatrix(formId) {
   else matrixB = readMatrix(formId);
 }
 
+// Rendering output on input's click
+function renderResultMatrix(matrix, targetId = "resultDiv") {
+  const target = document.getElementById(targetId);
+  target.innerHTML = "";
+
+  const matrixDiv = document.createElement("div");
+  matrixDiv.classList.add("matrix");
+
+  matrix.forEach(rowData => {
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "row";
+
+    rowData.forEach(value => {
+      const input = document.createElement("input");
+      input.className = "matrixElement";
+      input.type = "number";
+      input.value = value;
+      input.readOnly = true;
+      rowDiv.appendChild(input);
+    });
+
+    matrixDiv.appendChild(rowDiv);
+  });
+
+  target.appendChild(matrixDiv);
+}
+
 document.addEventListener("change", (event) => {
   const form = event.target.closest(".matrixForm");
   if (!form) return;
@@ -79,3 +112,16 @@ document.addEventListener("change", (event) => {
 
   generateMatrix(form.id);
 });
+
+additionButton.addEventListener("click", (event) => {
+  renderResultMatrix(matrixOperations.matrixAddition(matrixA, matrixB));
+})
+substractionButton.addEventListener("click", (event) => {
+  renderResultMatrix(matrixOperations.matrixSubstraction(matrixA, matrixB));
+})
+multiplicationButtonAB.addEventListener("click", (event) => {
+  renderResultMatrix(matrixOperations.matricesMultiplication(matrixA, matrixB));
+})
+multiplicationButtonBA.addEventListener("click", (event) => {
+  renderResultMatrix(matrixOperations.matricesMultiplication(matrixB, matrixA));
+})

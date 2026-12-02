@@ -16,7 +16,7 @@ function matrixSubstraction(a, b) {
   }
 
   const result = a.map((row, i) =>
-    row.map((value, j) => value + b[i][j])
+    row.map((value, j) => value - b[i][j])
   );
 
   return result;

@@ -1,3 +1,5 @@
+import * as matrixOperations from "./modules/matrixOperations.js"
+
 const matrixElement = document.getElementsByClassName('matrixElement');
 
 // Getting matrix element's value out of document

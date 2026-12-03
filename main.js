@@ -1,7 +1,7 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
 
 const matrixSelection = document.getElementById("matrixSelection");
-const determinantButton = document.getElementById("determinantButton");
+
 
 const resultDiv = document.getElementById("resultDiv");
 // Buttons
@@ -10,6 +10,8 @@ const substractionButton = document.getElementById("substractionButton");
 const multiplicationButtonAB = document.getElementById("multiplicationButtonAB");
 const multiplicationButtonBA = document.getElementById("multiplicationButtonBA");
 const transpositionButton = document.getElementById("transpositionButton");
+const determinantButton = document.getElementById("determinantButton");
+const inverseButton = document.getElementById("inverseButton");
 
 const matrixElement = document.getElementsByClassName("matrixElement");
 
@@ -149,4 +151,33 @@ determinantButton.addEventListener("click", (event) => {
   outputParagraph.textContent = `det[${matrixSelectionValue}] = ${det}`;
   resultDiv.innerHTML = "";
   resultDiv.appendChild(outputParagraph);
+})
+inverseButton.addEventListener("click", (event) => {
+  let matrixSelectionValue = matrixSelection.value;
+  let currentMatrix = (matrixSelectionValue == "A") ? matrixA : matrixB;
+  resultDiv.innerHTML = "";
+
+  // Hint
+  let hintParagraph = document.createElement("p");
+  hintParagraph.classList.add("text-xl", "text-gray-500");
+  hintParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/det[${matrixSelectionValue}] · (${matrixSelectionValue}ᵗ)ᶜ`;
+  resultDiv.appendChild(hintParagraph);
+  
+  const [det, cofactorMatrix] = matrixOperations.matrixInversion(currentMatrix);
+
+  // Output
+  let outputDiv = document.createElement("div");
+  outputDiv.classList.add("flex", "items-center", "gap-2", "mt-3.5");
+
+  let outputParagraph = document.createElement("p");
+  outputParagraph.classList.add("text-2xl");
+  outputParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/${det} · `;
+  outputDiv.appendChild(outputParagraph);
+
+  let matrixContainer = document.createElement("div");
+  matrixContainer.id = "matrixContainer";
+  outputDiv.appendChild(matrixContainer);
+
+  resultDiv.appendChild(outputDiv);
+  renderResultMatrix(cofactorMatrix, "matrixContainer");
 })

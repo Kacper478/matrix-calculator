@@ -67,4 +67,34 @@ function laplace(m) {
   return det;
 }
 
-export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose, laplace};
+// Returns matrix without row i and column j
+function minor(M, i, j) {
+  return M
+    .filter((_, r) => r !== i)
+    .map(row => row.filter((_, c) => c !== j));
+}
+
+function findCofactorMatrix(A) {
+  const n = A.length;
+  if (!A.every(row => row.length === n)) {
+    throw new Error("Matrix must be square");
+  }
+  if (n === 1) return [[1]];
+
+  return A.map((_, i) =>
+    A.map((_, j) => ((i + j) % 2 === 0 ? 1 : -1) * laplace(minor(A, i, j)))
+  );
+}
+
+function matrixInversion(matrix) {
+  let det = laplace(matrix);
+  if (det == 0) throw new Error("The inverse matrix does not exist");
+
+  let transposedMatrix = transpose(matrix);
+
+  let cofactorMatrix = findCofactorMatrix(transposedMatrix);
+
+  return [det, cofactorMatrix];
+}
+
+export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose, laplace, matrixInversion};

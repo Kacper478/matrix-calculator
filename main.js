@@ -1,6 +1,9 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
 
 const matrixSelection = document.getElementById("matrixSelection");
+const determinantButton = document.getElementById("determinantButton");
+
+const resultDiv = document.getElementById("resultDiv");
 // Buttons
 const additionButton = document.getElementById("additionButton");
 const substractionButton = document.getElementById("substractionButton");
@@ -133,4 +136,17 @@ transpositionButton.addEventListener("click", (event) => {
   } else if (matrixSelection.value == "B") {
     renderResultMatrix(matrixOperations.transpose(matrixB));
   }
+})
+determinantButton.addEventListener("click", (event) => {
+  let outputParagraph = document.createElement("p");
+  outputParagraph.classList.add("text-lg");
+
+  let matrixSelectionValue = matrixSelection.value;
+  let det = matrixOperations.laplace(
+    matrixSelectionValue == "A" ? matrixA : matrixB
+  );
+
+  outputParagraph.textContent = `det[${matrixSelectionValue}] = ${det}`;
+  resultDiv.innerHTML = "";
+  resultDiv.appendChild(outputParagraph);
 })

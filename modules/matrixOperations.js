@@ -54,4 +54,17 @@ function transpose(matrix) {
   return matrix.length === 0 ? [] : matrix[0].map((_,col) => matrix.map(row => row[col]))
 }
 
-export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose};
+function laplace(m) {
+  const n = m.length;
+  if (n === 1) return m[0][0];
+  if (n === 2) return m[0][0] * m[1][1] - m[0][1] * m[1][0];
+
+  let det = 0;
+  for (let j = 0; j < n; j++) {
+    const minor = m.slice(1).map(w => w.filter((_, c) => c !== j));
+    det += (j % 2 === 0 ? 1 : -1) * m[0][j] * laplace(minor);
+  }
+  return det;
+}
+
+export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose, laplace};

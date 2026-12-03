@@ -1,10 +1,12 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
 
+const matrixSelection = document.getElementById("matrixSelection");
 // Buttons
 const additionButton = document.getElementById("additionButton");
 const substractionButton = document.getElementById("substractionButton");
 const multiplicationButtonAB = document.getElementById("multiplicationButtonAB");
 const multiplicationButtonBA = document.getElementById("multiplicationButtonBA");
+const transpositionButton = document.getElementById("transpositionButton");
 
 const matrixElement = document.getElementsByClassName("matrixElement");
 
@@ -124,4 +126,11 @@ multiplicationButtonAB.addEventListener("click", (event) => {
 })
 multiplicationButtonBA.addEventListener("click", (event) => {
   renderResultMatrix(matrixOperations.matricesMultiplication(matrixB, matrixA));
+})
+transpositionButton.addEventListener("click", (event) => {
+  if (matrixSelection.value == "A") {
+    renderResultMatrix(matrixOperations.transpose(matrixA));
+  } else if (matrixSelection.value == "B") {
+    renderResultMatrix(matrixOperations.transpose(matrixB));
+  }
 })

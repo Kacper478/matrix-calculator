@@ -50,4 +50,8 @@ function scalarMultiply(matrix, scalar) {
   return matrix.map(row => row.map(value => value * scalar));
 }
 
-export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply};
+function transpose(matrix) {
+  return matrix.length === 0 ? [] : matrix[0].map((_,col) => matrix.map(row => row[col]))
+}
+
+export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose};

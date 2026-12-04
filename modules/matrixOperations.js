@@ -97,4 +97,8 @@ function matrixInversion(matrix) {
   return [det, cofactorMatrix];
 }
 
-export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose, laplace, matrixInversion};
+function multiplyMatrixByScalar(matrix, scalar) {
+  return matrix.map(row => row.map(element => element * scalar));
+}
+
+export {matrixAddition, matrixSubstraction, matricesMultiplication, scalarMultiply, transpose, laplace, matrixInversion, multiplyMatrixByScalar};

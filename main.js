@@ -12,6 +12,7 @@ const multiplicationButtonBA = document.getElementById("multiplicationButtonBA")
 const transpositionButton = document.getElementById("transpositionButton");
 const determinantButton = document.getElementById("determinantButton");
 const inverseButton = document.getElementById("inverseButton");
+const scalarMultiplicationButton = document.getElementById("scalarMultiplicationButton");
 
 const matrixElement = document.getElementsByClassName("matrixElement");
 
@@ -201,4 +202,11 @@ inverseButton.addEventListener("click", (event) => {
   } catch (error) {
     alert(error.message);
   }
+})
+scalarMultiplicationButton.addEventListener("click", (event) => {
+  let scalarInput = document.getElementById("scalarInput");
+  let scalarValue = Number(scalarInput.value);
+  let matrixSelectionValue = matrixSelection.value;
+  let currentMatrix = (matrixSelectionValue == "A") ? matrixA : matrixB;
+  renderResultMatrix(matrixOperations.multiplyMatrixByScalar(currentMatrix, scalarValue));
 })

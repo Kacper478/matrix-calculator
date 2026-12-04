@@ -121,16 +121,32 @@ document.addEventListener("change", (event) => {
 });
 
 additionButton.addEventListener("click", (event) => {
-  renderResultMatrix(matrixOperations.matrixAddition(matrixA, matrixB));
+  try {
+    renderResultMatrix(matrixOperations.matrixAddition(matrixA, matrixB));
+  } catch (error) {
+    alert(error.message);
+  }
 })
 substractionButton.addEventListener("click", (event) => {
-  renderResultMatrix(matrixOperations.matrixSubstraction(matrixA, matrixB));
+  try {
+    renderResultMatrix(matrixOperations.matrixSubstraction(matrixA, matrixB));
+  } catch (error) {
+    alert(error.message);
+  }
 })
 multiplicationButtonAB.addEventListener("click", (event) => {
-  renderResultMatrix(matrixOperations.matricesMultiplication(matrixA, matrixB));
+  try {
+    renderResultMatrix(matrixOperations.matricesMultiplication(matrixA, matrixB));
+  } catch (error) {
+    alert(error.message);
+  }
 })
 multiplicationButtonBA.addEventListener("click", (event) => {
-  renderResultMatrix(matrixOperations.matricesMultiplication(matrixB, matrixA));
+  try {
+    renderResultMatrix(matrixOperations.matricesMultiplication(matrixB, matrixA));
+  } catch (error) {
+    alert(error.message);
+  }
 })
 transpositionButton.addEventListener("click", (event) => {
   if (matrixSelection.value == "A") {
@@ -153,31 +169,36 @@ determinantButton.addEventListener("click", (event) => {
   resultDiv.appendChild(outputParagraph);
 })
 inverseButton.addEventListener("click", (event) => {
-  let matrixSelectionValue = matrixSelection.value;
-  let currentMatrix = (matrixSelectionValue == "A") ? matrixA : matrixB;
-  resultDiv.innerHTML = "";
+  try { 
+    let matrixSelectionValue = matrixSelection.value;
+    let currentMatrix = (matrixSelectionValue == "A") ? matrixA : matrixB;
+    const [det, cofactorMatrix] = matrixOperations.matrixInversion(currentMatrix);
 
-  // Hint
-  let hintParagraph = document.createElement("p");
-  hintParagraph.classList.add("text-xl", "text-gray-500");
-  hintParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/det[${matrixSelectionValue}] · (${matrixSelectionValue}ᵗ)ᶜ`;
-  resultDiv.appendChild(hintParagraph);
-  
-  const [det, cofactorMatrix] = matrixOperations.matrixInversion(currentMatrix);
+    resultDiv.innerHTML = "";
 
-  // Output
-  let outputDiv = document.createElement("div");
-  outputDiv.classList.add("flex", "items-center", "gap-2", "mt-3.5");
+    // Hint
+    let hintParagraph = document.createElement("p");
+    hintParagraph.classList.add("text-xl", "text-gray-500");
+    hintParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/det[${matrixSelectionValue}] · (${matrixSelectionValue}ᵗ)ᶜ`;
+    resultDiv.appendChild(hintParagraph);
 
-  let outputParagraph = document.createElement("p");
-  outputParagraph.classList.add("text-2xl");
-  outputParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/${det} · `;
-  outputDiv.appendChild(outputParagraph);
 
-  let matrixContainer = document.createElement("div");
-  matrixContainer.id = "matrixContainer";
-  outputDiv.appendChild(matrixContainer);
+    // Output
+    let outputDiv = document.createElement("div");
+    outputDiv.classList.add("flex", "items-center", "gap-2", "mt-3.5");
 
-  resultDiv.appendChild(outputDiv);
-  renderResultMatrix(cofactorMatrix, "matrixContainer");
+    let outputParagraph = document.createElement("p");
+    outputParagraph.classList.add("text-2xl");
+    outputParagraph.textContent = `${matrixSelectionValue}⁻¹ = 1/${det} · `;
+    outputDiv.appendChild(outputParagraph);
+
+    let matrixContainer = document.createElement("div");
+    matrixContainer.id = "matrixContainer";
+    outputDiv.appendChild(matrixContainer);
+
+    resultDiv.appendChild(outputDiv);
+    renderResultMatrix(cofactorMatrix, "matrixContainer");
+  } catch (error) {
+    alert(error.message);
+  }
 })

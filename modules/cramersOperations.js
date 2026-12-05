@@ -78,5 +78,4 @@ function showSystemOfEquations() {
 
   showCramersSolution(A, b);
 }
-
 export {showSystemOfEquations};

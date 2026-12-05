@@ -1,5 +1,7 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
 import { showSystemOfEquations } from "./modules/cramersOperations.js";
+import { loadState } from "./modules/storage.js";
+
 
 const matrixSelection = document.getElementById("matrixSelection");
 
@@ -17,8 +19,6 @@ const scalarMultiplicationButton = document.getElementById("scalarMultiplication
 
 const solveSystemButton = document.getElementById("solveSystemButton");
 
-const matrixElement = document.getElementsByClassName("matrixElement");
-
 // Getting matrix element's value out of document
 function readMatrix(formId) {
   const rows = document.querySelectorAll(`#${formId} .row`);
@@ -27,6 +27,7 @@ function readMatrix(formId) {
     [...row.querySelectorAll(".matrixElement")].map(input => Number(input.value))
   );
 }
+loadState();
 let matrixA = readMatrix("firstMatrixForm");
 let matrixB = readMatrix("secondMatrixForm");
 let cramersMatrix = readMatrix("cramersMatrixForm");

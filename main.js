@@ -26,12 +26,13 @@ function readMatrix(formId) {
 }
 let matrixA = readMatrix("firstMatrixForm");
 let matrixB = readMatrix("secondMatrixForm");
+let cramersMatrix = readMatrix("cramersMatrixForm");
 
 // Handling matrix updates
 document.addEventListener("input", (event) => {
   if (!event.target.matches(".matrixElement")) return;
-
-  const form = event.target.closest(".matrixForm");
+  
+  const form = event.target.closest(".matrixForm") ? event.target.closest(".matrixForm") : event.target.closest("#cramersMatrixForm");
   if (!form) return;
 
   if (event.target.value === "") return;
@@ -40,6 +41,8 @@ document.addEventListener("input", (event) => {
     matrixA = readMatrix("firstMatrixForm");
   } else if (form.id === "secondMatrixForm") {
     matrixB = readMatrix("secondMatrixForm");
+  } else if (form.id === "cramersMatrixForm") {
+    cramersMatrix = readMatrix("cramersMatrixForm")
   }
 });
 
@@ -55,7 +58,7 @@ document.addEventListener("focusout", (event) => {
 // Function to regenerate matrix when rows or columns number changes
 function generateMatrix(formId) {
   const form = document.getElementById(formId);
-
+  
   const [rowInput, columnInput] = form.querySelectorAll(".inputContainer input");
   const matrixHTML = form.querySelector(".matrix");
 
@@ -84,6 +87,29 @@ function generateMatrix(formId) {
 
   if (formId === "firstMatrixForm") matrixA = readMatrix(formId);
   else matrixB = readMatrix(formId);
+
+  // Support for Cramer's matrix
+  if (formId === "firstMatrixForm") {
+    const cramersMatrixHTML = document.querySelector("#cramersMatrixForm .matrix");
+  
+    const oldCramersMatrix = [...cramersMatrixHTML.querySelectorAll(".matrixElement")]
+      .map(input => input.value);
+
+      cramersMatrixHTML.innerHTML = "";
+
+      for (let i = 0; i < rows; i++) {
+        const row = document.createElement("div");
+        row.classList.add("row");
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.value = oldCramersMatrix[i] ?? 0;
+        input.classList.add("matrixElement");
+
+        row.appendChild(input);
+        cramersMatrixHTML.appendChild(row);
+      }
+  }
 }
 
 // Rendering output on input's click

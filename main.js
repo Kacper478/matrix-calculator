@@ -1,4 +1,5 @@
 import * as matrixOperations from "./modules/matrixOperations.js"
+import { showSystemOfEquations } from "./modules/cramersOperations.js";
 
 const matrixSelection = document.getElementById("matrixSelection");
 
@@ -13,6 +14,8 @@ const transpositionButton = document.getElementById("transpositionButton");
 const determinantButton = document.getElementById("determinantButton");
 const inverseButton = document.getElementById("inverseButton");
 const scalarMultiplicationButton = document.getElementById("scalarMultiplicationButton");
+
+const solveSystemButton = document.getElementById("solveSystemButton");
 
 const matrixElement = document.getElementsByClassName("matrixElement");
 
@@ -236,3 +239,8 @@ scalarMultiplicationButton.addEventListener("click", (event) => {
   let currentMatrix = (matrixSelectionValue == "A") ? matrixA : matrixB;
   renderResultMatrix(matrixOperations.multiplyMatrixByScalar(currentMatrix, scalarValue));
 })
+
+solveSystemButton.addEventListener("click", showSystemOfEquations);
+
+// cramersOperations.js uses readMatrix function
+export { readMatrix }

@@ -4,9 +4,8 @@ body {
   font-family: "Inter", system-ui, sans-serif;
 }
 
-input, button {
+input, button, .equationsList {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-
 }
 
 .matrixForm {
@@ -38,7 +37,6 @@ input, button {
   width: 5ch;
   padding: 4px;
   text-align: center;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
 .matrix {

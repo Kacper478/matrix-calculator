@@ -155,28 +155,29 @@ additionButton.addEventListener("click", (event) => {
   try {
     renderResultMatrix(matrixOperations.matrixAddition(matrixA, matrixB));
   } catch (error) {
-    alert(error.message);
+    resultDiv.innerHTML = `<p class="mt-3 text-red-600 font-bold">${error.message}</p>`;
+    return;
   }
 })
 substractionButton.addEventListener("click", (event) => {
   try {
     renderResultMatrix(matrixOperations.matrixSubstraction(matrixA, matrixB));
   } catch (error) {
-    alert(error.message);
+    resultDiv.innerHTML = `<p class="mt-3 text-red-600 font-bold">${error.message}</p>`;
   }
 })
 multiplicationButtonAB.addEventListener("click", (event) => {
   try {
     renderResultMatrix(matrixOperations.matricesMultiplication(matrixA, matrixB));
   } catch (error) {
-    alert(error.message);
+    resultDiv.innerHTML = `<p class="mt-3 text-red-600 font-bold">${error.message}</p>`;
   }
 })
 multiplicationButtonBA.addEventListener("click", (event) => {
   try {
     renderResultMatrix(matrixOperations.matricesMultiplication(matrixB, matrixA));
   } catch (error) {
-    alert(error.message);
+    resultDiv.innerHTML = `<p class="mt-3 text-red-600 font-bold">${error.message}</p>`;
   }
 })
 transpositionButton.addEventListener("click", (event) => {
@@ -230,7 +231,7 @@ inverseButton.addEventListener("click", (event) => {
     resultDiv.appendChild(outputDiv);
     renderResultMatrix(cofactorMatrix, "matrixContainer");
   } catch (error) {
-    alert(error.message);
+    resultDiv.innerHTML = `<p class="mt-3 text-red-600 font-bold">${error.message}</p>`;
   }
 })
 scalarMultiplicationButton.addEventListener("click", (event) => {
